@@ -1,0 +1,518 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Space+Grotesk:wght@300..700&display=swap");
+
+:root {
+  --color-primary: #3b82f6;
+  --color-secondary: #10b981;
+  --color-accent: #f59e0b;
+  --color-background: #ffffff;
+  --color-surface: #f3f4f6;
+  --color-text-main: #111827;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fira Code", monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --shadow-sm: 0 4px 5px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --z-dropdown: 1000;
+  --z-modal: 2000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ========== Extras ========== */
+.expenses-card {
+  color: #ef6d63;
+}
+
+.income-card {
+  color: #3fcf8e;
+}
+
+/* ========== Body ========== */
+
+body {
+  height: 100vh;
+  font-family: space grotesk;
+  padding: 0;
+  margin: 2rem 15rem;
+  background-color: #131c32;
+  color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem;
+  margin-left: 2rem;
+}
+
+header .title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-left: 4rem;
+}
+
+header .title h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: -0.8rem;
+}
+
+header .title p {
+  font-size: 1rem;
+  margin-top: 1rem;
+  color: #94a3b8;
+  margin-left: 0.5rem;
+}
+
+header .mode {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-right: 3rem;
+  font-size: 1.5rem;
+  background-color: #1a2740;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  border: 1px solid #2a3a56;
+  color: #64748b;
+}
+
+header .mode i:hover {
+  color: white;
+}
+
+main {
+  padding-bottom: 1.5rem;
+}
+
+main .card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: start;
+  gap: 1rem;
+  margin: 2rem;
+  padding-bottom: 2rem;
+}
+
+main .card-container .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  background-color: #17243d;
+  padding: 1.5rem;
+  height: 8rem;
+  width: 30%;
+  border-radius: 15px;
+  transition: var(--transition-normal);
+  color: #5c6c7c;
+  border: 2px solid #273651;
+}
+
+main .card-container .card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+
+main .card-container .card h2 {
+  margin-bottom: 0;
+  font-size: 1rem;
+  margin-top: -1rem;
+}
+
+main .card-container .card h1 {
+  margin-bottom: 0;
+  font-size: 1.4rem;
+}
+
+main .card-container .total-income {
+  border-top: 5px solid #3bbe86;
+}
+
+main .card-container .total-expenses {
+  border-top: 5px solid #da655f;
+}
+
+main .card-container .balance {
+  border-top: 5px solid #3778e4;
+}
+
+main .card-container .balance h1 {
+  color: #60a5fa;
+}
+
+/* ========== Second Cards ========== */
+
+main .second-cards {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 2rem;
+}
+
+main .second-cards .transaction {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+  background-color: #141f38;
+  margin: -0.5rem 2rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid #293854;
+  border-radius: var(--radius-lg);
+}
+
+main .second-cards .transaction h1 {
+  font-size: 1.5rem;
+  align-self: start;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+main .second-cards .transaction .tabs {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 3rem;
+  background-color: #21304d;
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: var(--radius-lg);
+}
+
+main .second-cards .transaction .tabs .income {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+main .second-cards .transaction .tabs .expenses {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.transaction-income {
+  background-color: #254656;
+  color: #3fcf8e;
+  border: 1px solid #2f7d6d;
+  height: 2rem;
+  border-radius: var(--radius-lg);
+}
+
+.transcation-expenses {
+  background-color: #3e3850;
+  color: #ef685f;
+  border: 1px solid #854e58;
+  height: 2rem;
+  border-radius: var(--radius-lg);
+}
+
+main .second-cards .transaction .bill {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  width: 100%;
+}
+
+main .second-cards .transaction .bill p {
+  font-style: 1rem;
+  margin-bottom: 0.5rem;
+  color: #7c9cb8;
+}
+
+main .second-cards .transaction .bill input {
+  width: 100%;
+  height: 2.2rem;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  outline: none;
+  background-color: #21304d;
+  color: white;
+  border: none;
+}
+
+main .second-cards .transaction .bill input:focus {
+  outline: none;
+}
+
+main .second-cards .transaction .amount-category {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 2rem;
+}
+
+main .second-cards .transaction .amount-category .amount {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  width: 100%;
+}
+
+main .second-cards .transaction .amount-category .amount p {
+  font-style: 1rem;
+  margin-bottom: 0.5rem;
+  color: #7c9cb8;
+}
+
+main .second-cards .transaction .amount-category .amount input {
+  width: 100%;
+  height: 2.2rem;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  outline: none;
+  background-color: #21304d;
+  color: white;
+  border: none;
+}
+
+main .second-cards .transaction .amount-category .amount input:focus {
+  outline: none;
+}
+
+main .second-cards .transaction .amount-category .category {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  width: 100%;
+}
+
+main .second-cards .transaction .amount-category .category p {
+  font-style: 1rem;
+  margin-bottom: 0.5rem;
+  color: #7c9cb8;
+}
+
+main .second-cards .transaction .amount-category .category select {
+  width: 100%;
+  height: 2.2rem;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  outline: none;
+  background-color: #21304d;
+  color: white;
+  border: none;
+}
+
+main .second-cards .transaction .amount-category .category select:focus {
+  outline: none;
+}
+
+main .second-cards .transaction .date {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  width: 100%;
+}
+
+main .second-cards .transaction .date p {
+  font-style: 1rem;
+  margin-bottom: 0.5rem;
+  color: #7c9cb8;
+}
+
+main .second-cards .transaction .date input {
+  width: 100%;
+  height: 2.2rem;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  outline: none;
+  background-color: #21304d;
+  color: white;
+  border: none;
+}
+
+main .second-cards .transaction .date input:focus {
+  outline: none;
+}
+
+main .second-cards .transaction button {
+  margin-top: 2rem;
+  padding: 0.8rem;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background-color: #448af7;
+  color: white;
+  font-size: 1rem;
+  font-weight: 800;
+  border: 1px solid #141f38;
+}
+
+main .second-cards .transaction button:hover {
+  cursor: pointer;
+  background-color: #7aa8f3;
+}
+
+main .second-cards .breakdown {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+  border: 1px solid #223049;
+  margin: 2rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-lg);
+  background-color: #141f38;
+}
+
+main .second-cards .breakdown h1 {
+  font-size: 1.5rem;
+  align-self: start;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  margin-left: 1rem;
+}
+
+main .recent-tab {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem;
+  border: 1px solid #223049;
+  border-radius: var(--radius-lg);
+  background-color: #141f38;
+}
+
+main .recent-tab h1 {
+  font-size: 1.5rem;
+  align-self: start;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  margin-left: 1rem;
+}
+
+main .recent-tab .recent-transaction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+  margin: 1rem -3rem;
+}
+
+/* ========== Second Cards ========== */
+
+@media (max-width: 1145px) {
+  body {
+    margin: 0.3rem;
+  }
+
+  header {
+    gap: 2rem;
+  }
+  header .title h1 {
+    font-size: 3rem;
+    margin-bottom: -0.8rem;
+    margin-left: -6rem;
+  }
+
+  header .title p {
+    font-size: 1rem;
+    margin-top: 1rem;
+    color: #94a3b8;
+    margin-left: -4rem;
+  }
+
+  main .card-container .card {
+    width: 100%;
+  }
+
+  main .second-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  main .second-cards .transaction {
+    width: 100%;
+  }
+
+  main .second-cards .breakdown {
+    width: 100%;
+  }
+
+  main .recent-tab {
+    width: 100%;
+    margin: 1rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    margin: 0rem;
+  }
+
+  header {
+    gap: 2rem;
+  }
+
+  header .title h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: -0.8rem;
+    margin-left: -4rem;
+  }
+
+  header .title p {
+    font-size: 0.8rem;
+    margin-top: 1rem;
+    color: #94a3b8;
+    margin-left: -4rem;
+  }
+
+  main .card-container {
+    margin: 1rem;
+  }
+
+  main .card-container .card {
+    width: 100%;
+    height: 100%;
+  }
+
+  main .second-cards {
+    width: 100%;
+  }
+
+  main .second-cards .transaction {
+    margin: 1rem;
+  }
+}

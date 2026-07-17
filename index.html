@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Budget Tracker</title>
+  </head>
+  <body>
+    <header>
+      <div class="title">
+        <h1>Budget Tracker</h1>
+        <p>Track your income and expenses in one place.</p>
+      </div>
+      <div class="mode">
+        <i class="fa-solid fa-sun"></i>
+        <i class="fa-regular fa-moon"></i>
+      </div>
+    </header>
+    <main>
+      <div class="card-container">
+        <div class="card total-income">
+          <h2>TOTAL INCOME</h2>
+          <h1 class="income-card">$50,000.00</h1>
+          <p class="income-card"><span>+1</span> transactions</p>
+        </div>
+        <div class="card total-expenses">
+          <h2>TOTAL EXPENSES</h2>
+          <h1 class="expenses-card">-$20,000.00</h1>
+          <p class="expenses-card"><span>-1</span> transactions</p>
+        </div>
+        <div class="card balance">
+          <h2>BALANCE</h2>
+          <h1 class="income-card">$30,000.00</h1>
+          <p></p>
+        </div>
+      </div>
+
+      <div class="second-cards">
+        <div class="transaction">
+          <h1>Add Transaction</h1>
+          <div class="tabs">
+            <div class="income transaction-income">Income</div>
+            <div class="expenses transcation-expenses">Expenses</div>
+          </div>
+          <div class="bill">
+            <p>Description</p>
+            <input
+              type="text"
+              name=""
+              id=""
+              placeholder="e.g Grocery Shopping"
+            />
+          </div>
+          <div class="amount-category">
+            <div class="amount">
+              <p>Amount</p>
+              <input type="number" name="" id="" placeholder="0.00" />
+            </div>
+            <div class="category">
+              <p>Category</p>
+              <select id="category" name="category">
+                <option value="general">General</option>
+                <option value="food">Food and Dining</option>
+                <option value="transport">Transport</option>
+                <option value="shopping">Shopping</option>
+                <option value="bills">Bills and Utilities</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="health">Health</option>
+                <option value="salary">Salary</option>
+                <option value="freelance">Freelance</option>
+                <option value="investment">Investment</option>
+              </select>
+            </div>
+          </div>
+          <div class="date">
+            <p>Date</p>
+            <input type="date" name="" id="" />
+          </div>
+          <button type="submit">Add Transaction</button>
+        </div>
+        <div class="breakdown">
+          <h1>Spending Breakdown</h1>
+          <div class="chart"></div>
+        </div>
+      </div>
+
+      <div class="recent-tab">
+        <h1>Recent Transactions</h1>
+        <div class="recent-transaction">
+          <div class="icon-writeup">
+            <img src="./image/shopping-bag.png" alt="" />
+            <div class="writeup">
+              <h2>Grocery Shopping</h2>
+              <div class="paragraph">
+                <p>Food | Jul 13, 2026</p>
+              </div>
+            </div>
+          </div>
+          <div class="price">
+            <h4>-$10,000.00</h4>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>
